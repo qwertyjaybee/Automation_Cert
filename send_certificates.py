@@ -123,19 +123,19 @@ def main():
                     try:
                         msg = build_email(email, full_name, cert_path)
                         smtp.sendmail(SENDER_EMAIL, email, msg.as_string())
-                        print(f"         ✓ Email sent.")
+                        print(f"         Email sent.")
 
                         # Delete the certificate after successful send
                         os.remove(cert_path)
-                        print(f"         ✓ Deleted: {cert_filename}")
+                        print(f"         Deleted: {cert_filename}")
 
                         sent_count += 1
 
                     except smtplib.SMTPRecipientsRefused as e:
-                        print(f"         ✗ Recipient refused ({email}): {e}")
+                        print(f"         Recipient refused ({email}): {e}")
                         skipped_count += 1
                     except Exception as e:
-                        print(f"         ✗ Failed to send to {email}: {e}")
+                        print(f"         Failed to send to {email}: {e}")
                         skipped_count += 1
 
     except smtplib.SMTPAuthenticationError:

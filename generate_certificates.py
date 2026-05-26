@@ -19,7 +19,7 @@ FONT_NAME = "Quattrocento-Bold.ttf"
 FONT_COLOR = (255, 255, 255)  # White text
 MAX_FONT_SIZE = 300           # Starting font size (regular size) for calculation
 MIN_FONT_SIZE = 24            # Minimum size if name is extremely long
-MAX_RENDER_WIDTH = W          # Use full bounding box width for scaling limit
+MAX_RENDER_WIDTH = 3000       # Use 3000px for scaling limit to fit underline
 
 def find_quattrocento_font():
     """

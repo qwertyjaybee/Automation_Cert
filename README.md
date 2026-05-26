@@ -18,6 +18,10 @@ This script automates the process of extracting full names and email addresses f
    ```bash
    pip install Pillow
    ```
+3. **Install dotenv**
+   ```bash
+   python -m pip install python-dotenv
+   ```
 
 ## How to Run
 Execute the following command in your terminal:

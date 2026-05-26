@@ -4,7 +4,7 @@ import re
 from PIL import Image, ImageDraw, ImageFont
 
 # --- CONFIGURATION ---
-CSV_PATH = "pre-req/Evaluation_Form2026-05-25_20_27_44.csv"
+CSV_PATH = "pre-req/Evaluation_Form.csv"
 TEMPLATE_PATH = "pre-req/cert-template.png"
 OUTPUT_DIR = "output_certificates"
 
@@ -16,9 +16,10 @@ H = 300
 
 # Text rendering options
 FONT_NAME = "Quattrocento-Bold.ttf"
-FONT_COLOR = (255, 255, 255)  # White text
-MAX_FONT_SIZE = 300           # Starting font size (regular size) for calculation
-MIN_FONT_SIZE = 24            # Minimum size if name is extremely long
+FONT_COLOR = "#f8e688"        # Gold-like color for the name
+MAX_FONT_SIZE = 350           # Starting font size (regular size) for calculation
+MIN_FONT_SIZE = 225            # Minimum size if name is extremely long
+REDUCTION_PER_CHAR = 6        # How many points to decrease the font size per character over 10
 MAX_RENDER_WIDTH = 3000       # Use 3000px for scaling limit to fit underline
 
 def find_quattrocento_font():
@@ -47,27 +48,37 @@ def sanitize_filename(name):
 
 def get_optimal_font(draw, text, font_path, max_width, start_size, min_size):
     """
-    Dynamically scale down the font size until the text fits within max_width.
+    Dynamically scale down the font size based on the character length of the name.
     """
-    current_size = start_size
-    while current_size >= min_size:
-        try:
-            font = ImageFont.truetype(font_path, current_size)
-        except IOError:
-            print(f"Warning: Could not load font at '{font_path}'. Falling back to default.")
-            return ImageFont.load_default(), current_size
-
-        # Measure text boundaries
+    char_count = len(text)
+    
+    # Decrease size by REDUCTION_PER_CHAR for every character above 10
+    if char_count > 10:
+        calculated_size = start_size - ((char_count - 10) * REDUCTION_PER_CHAR)
+    else:
+        calculated_size = start_size
+        
+    # Clamp the size so it doesn't go below min_size
+    current_size = max(min_size, calculated_size)
+    
+    try:
+        font = ImageFont.truetype(font_path, current_size)
+    except IOError:
+        print(f"Warning: Could not load font at '{font_path}'. Falling back to default.")
+        return ImageFont.load_default(), current_size
+        
+    # Measure text boundaries just for logging/safety (optional)
+    bbox = draw.textbbox((0, 0), text, font=font)
+    text_w = bbox[2] - bbox[0]
+    
+    # If it is still wildly exceeding the max_width, we can optionally shrink it further
+    while text_w > max_width and current_size > min_size:
+        current_size -= 2
+        font = ImageFont.truetype(font_path, current_size)
         bbox = draw.textbbox((0, 0), text, font=font)
         text_w = bbox[2] - bbox[0]
 
-        # Only scale down if width exceeds the maximum allowed width
-        if text_w <= max_width:
-            return font, current_size
-        
-        current_size -= 2  # Decrease font size and try again
-        
-    return ImageFont.truetype(font_path, min_size), min_size
+    return font, current_size
 
 def main():
     # Ensure output directory exists
@@ -106,7 +117,7 @@ def main():
         
         for row_num, row in enumerate(reader, start=2):
             email = row.get("Email", "").strip()
-            full_name = row.get("Full Name", "").strip()
+            full_name = row.get("Full Name", "").strip().upper()
 
             if not full_name:
                 print(f"Skipping row {row_num}: Full Name is empty.")

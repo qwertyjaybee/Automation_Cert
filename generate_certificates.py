@@ -18,7 +18,7 @@ H = 300
 FONT_NAME = "Quattrocento-Bold.ttf"
 FONT_COLOR = "#f8e688"        # Gold-like color for the name
 MAX_FONT_SIZE = 350           # Starting font size (regular size) for calculation
-MIN_FONT_SIZE = 225            # Minimum size if name is extremely long
+MIN_FONT_SIZE = 210            # Minimum size if name is extremely long
 REDUCTION_PER_CHAR = 6        # How many points to decrease the font size per character over 10
 MAX_RENDER_WIDTH = 3000       # Use 3000px for scaling limit to fit underline
 

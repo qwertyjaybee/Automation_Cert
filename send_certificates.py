@@ -35,15 +35,18 @@ def build_email(recipient_email: str, recipient_name: str, cert_path: str) -> MI
     msg = MIMEMultipart()
     msg["From"]    = f"{SENDER_NAME} <{SENDER_EMAIL}>"
     msg["To"]      = recipient_email
-    msg["Subject"] = "Your Certificate of Participation"
+    msg["Subject"] = "Certificate of Participation"
 
     body = (
-        f"Dear {recipient_name.title()},\n\n"
-        "Congratulations! Please find attached your Certificate of Participation.\n\n"
-        "Thank you for joining and making the event a success!\n\n"
-        f"Best regards,\n{SENDER_NAME}"
+        f"Dear {recipient_name.title()},<br><br>"
+        "On behalf of the organizing committee, we would like to extend our heartfelt gratitude for being part of <b>Interlink 2026</b>. Your presence, participation, and engagement greatly contributed to the success of the event, and we truly appreciate the time and effort you shared with us throughout the program.<br><br>"
+        "We hope that the sessions, discussions, and activities provided you with valuable insights, meaningful experiences, and new connections that will inspire you in your academic and professional journey.<br><br>"
+        "Attached to this email is your <i><b>Certificate of Participation</b></i>. Kindly download and keep a copy for your reference.<br><br>"
+        "Please note that the name reflected on your certificate was based on the information provided during the evaluation form. Should you notice any errors or concerns regarding your certificate, feel free to contact us and we will gladly assist you.<br><br>"
+        "Once again, thank you for being part of Interlink 2026. We sincerely hope to see you again in our future events!<br><br>"
+        f"Best regards,<br>Interlink 2026 Organizing Committee"
     )
-    msg.attach(MIMEText(body, "plain"))
+    msg.attach(MIMEText(body, "html"))
 
     # --- Attach the certificate image ---
     with open(cert_path, "rb") as f:

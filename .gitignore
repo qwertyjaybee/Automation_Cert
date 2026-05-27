@@ -1,7 +1,7 @@
 # Environment variables (contains secrets — never commit this)
 
 # enable this if you want to commit a .env file with environment variables (not recommended)
-#.env
+.env
 
 # Generated certificates output
 output_certificates/

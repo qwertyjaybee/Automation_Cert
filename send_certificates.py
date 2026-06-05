@@ -56,7 +56,8 @@ def build_email(recipient_email: str, recipient_name: str, cert_path: str) -> MI
     encoders.encode_base64(part)
     part.add_header(
         "Content-Disposition",
-        f'attachment; filename="{os.path.basename(cert_path)}"',
+        "attachment",
+        filename=os.path.basename(cert_path),
     )
     msg.attach(part)
 
